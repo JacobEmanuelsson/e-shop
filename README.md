@@ -11,11 +11,11 @@ A design-led gaming gear storefront built around an immersive, celestial landing
 
 ## Current status
 
-The first Blender pass was a primitive blockout and looked too mechanical. The new photorealistic guardian artwork is now used in the landing preview and in a Blender camera-plane study with a 120-frame lens move toward the orb. It is a 2.5D composition, not a finished 3D character sculpt. See [`blender/README.md`](blender/README.md) for the scenes and render steps.
+The first Blender pass was a primitive blockout and looked too mechanical. The ethereal violet-awakening guardian artwork now fades in from a black void in the landing preview and in a Blender camera-plane study with a 120-frame lens move toward the centered orb. It is a 2.5D composition, not a finished 3D character sculpt. See [`blender/README.md`](blender/README.md) for the scenes and render steps.
 
 ## Design reference
 
-See [`public/concepts/guardian-realistic-void.png`](public/concepts/guardian-realistic-void.png), [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet-void.png), and [`docs/art-direction.md`](docs/art-direction.md).
+See [`public/concepts/guardian-awakening-void.png`](public/concepts/guardian-awakening-void.png), [`public/concepts/guardian-realistic-void.png`](public/concepts/guardian-realistic-void.png), [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet-void.png), and [`docs/art-direction.md`](docs/art-direction.md).
 
 ## Landing page preview
 
@@ -30,5 +30,3 @@ Run `python -m http.server 4173` from the repository root and open [http://local
 - A responsive storefront with reduced-motion support and a static visual fallback
 
 The stack and feature scope will be implemented in milestones, starting with the visual prototype and core catalog experience.
-
-

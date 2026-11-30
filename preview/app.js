@@ -33,12 +33,18 @@
     const boxAspect = box.width / box.height;
     const imageWidth = boxAspect > aspect ? box.height * aspect : box.width;
     const imageHeight = boxAspect > aspect ? box.height : box.width / aspect;
-    const orbX = box.left + (box.width - imageWidth) / 2 + imageWidth * .565;
-    const orbY = box.top + (box.height - imageHeight) / 2 + imageHeight * .245;
+    const orbX = box.left + (box.width - imageWidth) / 2 + imageWidth * .5;
+    const orbY = box.top + (box.height - imageHeight) / 2 + imageHeight * .32;
     const moveX = (window.innerWidth * .5 - orbX) * progress;
     const moveY = (window.innerHeight * .5 - orbY) * progress;
     guardian.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + progress * 4})`;
-    heroCopy.style.opacity = String(1 - clamp(progress / .22));
+    if (progress <= 0.01) {
+      guardian.style.opacity = "";
+      heroCopy.style.opacity = "";
+    } else {
+      guardian.style.opacity = String(clamp(progress / .08));
+      heroCopy.style.opacity = String(1 - clamp(progress / .22));
+    }
     heroCopy.style.transform = window.matchMedia("(max-width: 680px)").matches
       ? `translateY(-${progress * 20}px)`
       : `translateY(calc(-47% - ${progress * 20}px))`;
