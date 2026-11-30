@@ -11,7 +11,7 @@ A design-led gaming gear storefront built around an immersive, celestial landing
 
 ## Current status
 
-This repository begins with the art direction and character concept. The next milestone is the Blender scene: block out the guardian, establish the orb lighting and camera path, then render a short sequence for review before integrating it with the web experience.
+The Blender blockout now establishes the guardian silhouette, white hair, violet robes, halo, orb, void lighting, and a 120-frame camera approach. It is an editable pose and composition study, not a finished character sculpt. See [`blender/README.md`](blender/README.md) for opening and rendering it.
 
 ## Design reference
 
