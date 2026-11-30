@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08060e">
+  <meta name="description" content="A design preview for Void Arcade, a gaming gear store built around a journey through the void.">
+  <title>Void Arcade — Enter the next world</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Void Arcade home">
+      <span class="brand-orb" aria-hidden="true"></span>
+      <span>VOID<span class="brand-light">ARCADE</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#collection">The collection</a>
+      <a href="#world">Our world</a>
+      <a href="#signal">The signal</a>
+    </nav>
+    <button class="bag-button" type="button" aria-label="Open bag">
+      <span>Bag</span><span class="bag-count" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="portal-stage" aria-label="Enter the Void Arcade collection">
+      <div class="portal-pin">
+        <div class="cosmos-glow" aria-hidden="true"></div>
+        <div class="portal-art" aria-hidden="true">
+          <img class="guardian-frame" src="../blender/guardian-blockout.png" alt="">
+          <img class="portal-frame" src="../blender/portal-entry.png" alt="">
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A different kind of play</p>
+          <h1>Find your<br><em>next world.</em></h1>
+          <p class="hero-description">Considered gear for the worlds you get lost in.</p>
+          <button class="primary-button enter-button" type="button">
+            <span class="button-orb" aria-hidden="true">✦</span>
+            Enter the collection
+          </button>
+          <p class="hero-footnote">Gaming gear, beyond the ordinary.</p>
+        </div>
+        <div class="scene-note" aria-hidden="true">
+          <span class="scene-note-dot"></span>
+          <span>THE VOID IS CALLING</span>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL TO ENTER</div>
+        <div class="portal-caption" aria-hidden="true">
+          <span class="eyebrow">THE GATE IS OPEN</span>
+          <p>Step into your<br><em>next loadout.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION / 001</p>
+          <h2>Gear for your<br><em>other worlds.</em></h2>
+        </div>
+        <p class="section-intro">A considered selection for the setup you make your own. This preview uses concept products to show the direction of the shop.</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter products">
+        <button class="filter-chip is-active" data-filter="all" type="button">All gear <span>04</span></button>
+        <button class="filter-chip" data-filter="input" type="button">Input</button>
+        <button class="filter-chip" data-filter="audio" type="button">Audio</button>
+        <button class="filter-chip" data-filter="display" type="button">Display</button>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" data-category="input">
+          <div class="product-art keyboard-art" aria-hidden="true">
+            <span class="product-orbit"></span><span class="keyboard-device"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="art-index">01 / INPUT</span>
+          </div>
+          <div class="product-info"><div><p class="product-type">MECHANICAL KEYBOARD</p><h3>Vesper 75</h3></div><span class="price">1 890 kr</span></div>
+          <div class="product-bottom"><span class="finish"><i></i> Moonstone / Violet</span><button class="add-button" type="button" data-add="Vesper 75" aria-label="Add Vesper 75 to bag">+</button></div>
+        </article>
+        <article class="product-card" data-category="audio">
+          <div class="product-art audio-art" aria-hidden="true">
+            <span class="product-orbit"></span><span class="headset"><i></i><b></b><em></em></span>
+            <span class="art-index">02 / AUDIO</span>
+          </div>
+          <div class="product-info"><div><p class="product-type">WIRELESS HEADSET</p><h3>Nyx Atmos</h3></div><span class="price">2 490 kr</span></div>
+          <div class="product-bottom"><span class="finish"><i></i> Obsidian / Lilac</span><button class="add-button" type="button" data-add="Nyx Atmos" aria-label="Add Nyx Atmos to bag">+</button></div>
+        </article>
+        <article class="product-card" data-category="input">
+          <div class="product-art mouse-art" aria-hidden="true">
+            <span class="product-orbit"></span><span class="mouse-device"><i></i><b></b></span>
+            <span class="art-index">03 / INPUT</span>
+          </div>
+          <div class="product-info"><div><p class="product-type">PRECISION MOUSE</p><h3>Wisp Pro</h3></div><span class="price">1 190 kr</span></div>
+          <div class="product-bottom"><span class="finish"><i></i> Starlight / Violet</span><button class="add-button" type="button" data-add="Wisp Pro" aria-label="Add Wisp Pro to bag">+</button></div>
+        </article>
+        <article class="product-card" data-category="display">
+          <div class="product-art display-art" aria-hidden="true">
+            <span class="product-orbit"></span><span class="monitor"><i></i><b></b></span>
+            <span class="art-index">04 / DISPLAY</span>
+          </div>
+          <div class="product-info"><div><p class="product-type">OLED DISPLAY</p><h3>Eventide 27</h3></div><span class="price">8 990 kr</span></div>
+          <div class="product-bottom"><span class="finish"><i></i> Deep space / 27″</span><button class="add-button" type="button" data-add="Eventide 27" aria-label="Add Eventide 27 to bag">+</button></div>
+        </article>
+      </div>
+      <div class="collection-end"><span>CURATED FOR THE HOURS AFTER DARK</span><span class="end-rule"></span><span>SCROLL TO EXPLORE</span></div>
+    </section>
+
+    <section class="world-section" id="world">
+      <div class="world-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A WORLD OF YOUR OWN</p>
+        <h2>Make space<br>for <em>the escape.</em></h2>
+        <p>Every setup is a doorway. We bring together the pieces that make yours feel unmistakably yours.</p>
+        <a href="#collection" class="text-link">Explore the collection <span>↗</span></a>
+      </div>
+      <div class="world-art" aria-hidden="true">
+        <div class="world-ring world-ring-one"></div><div class="world-ring world-ring-two"></div>
+        <div class="world-core"></div>
+        <span class="world-star star-one">✦</span><span class="world-star star-two">✧</span>
+        <span class="world-coordinate">61° 29′ N<br>THE VEIL</span>
+      </div>
+    </section>
+
+    <section class="signal-section" id="signal">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> KEEP YOUR SIGNAL</p><h2>Stay in the<br><em>know.</em></h2></div>
+      <div class="signup-block"><p>New arrivals, carefully chosen. A note from the other side, now and then.</p><form class="signup-form"><label class="visually-hidden" for="email">Email address</label><input id="email" type="email" placeholder="Your email address" required><button type="submit">Join the list</button></form><span class="signup-note">A design preview. No email is sent.</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-orb" aria-hidden="true"></span><span>VOID<span class="brand-light">ARCADE</span></span></a><span>FIND YOUR NEXT WORLD.</span><span>© VOID ARCADE / CONCEPT STORE</span></footer>
+
+  <div class="cart-backdrop" hidden></div>
+  <aside class="cart-panel" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Bag <span class="cart-count-heading">(0)</span></h2></div><button class="cart-close" type="button" aria-label="Close bag">×</button></div>
+    <div class="cart-items"><p class="cart-empty">Your bag is waiting for its first discovery.</p></div>
+    <div class="cart-footer"><div><span>Subtotal</span><strong class="cart-total">0 kr</strong></div><button class="checkout-button" type="button">Continue to checkout</button><small>Demo interaction only. No purchase is made.</small></div>
+  </aside>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

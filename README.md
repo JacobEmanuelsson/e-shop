@@ -17,6 +17,10 @@ The Blender blockout now establishes the guardian silhouette, white hair, violet
 
 See [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet-void.png) and [`docs/art-direction.md`](docs/art-direction.md).
 
+## Landing page preview
+
+Run `python -m http.server 4173` from the repository root and open [http://localhost:4173/preview/](http://localhost:4173/preview/). The preview uses the Blender renders for a scroll-linked orb approach and includes illustrative products, category filters, and a local demo bag. It does not send signup data or place orders. See [`preview/README.md`](preview/README.md).
+
 ## Planned stack
 
 - Next.js and React, using JavaScript/JSX
