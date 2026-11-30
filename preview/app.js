@@ -5,6 +5,7 @@
   const sceneNote = document.querySelector(".scene-note");
   const scrollCue = document.querySelector(".scroll-cue");
   const caption = document.querySelector(".portal-caption");
+  const portalPin = document.querySelector(".portal-pin");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let ticking = false;
 
@@ -22,6 +23,7 @@
     const rect = stage.getBoundingClientRect();
     const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
     const progress = clamp(-rect.top / distance);
+    const approach = clamp(progress / 0.62);
     const parentBox = guardian.offsetParent.getBoundingClientRect();
     const box = {
       left: parentBox.left + guardian.offsetLeft,
@@ -35,14 +37,16 @@
     const imageHeight = boxAspect > aspect ? box.height : box.width / aspect;
     const orbX = box.left + (box.width - imageWidth) / 2 + imageWidth * .5;
     const orbY = box.top + (box.height - imageHeight) / 2 + imageHeight * .32;
-    const moveX = (window.innerWidth * .5 - orbX) * progress;
-    const moveY = (window.innerHeight * .5 - orbY) * progress;
-    guardian.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + progress * 4})`;
+    const scale = 1 + approach * 2.25;
+    const moveX = (window.innerWidth * .5 - orbX) * approach;
+    const moveY = (window.innerHeight * .5 - orbY) * approach;
+    guardian.style.transform = `translate(${moveX}px, ${moveY}px) scale(${scale})`;
     if (progress <= 0.01) {
       guardian.style.opacity = "";
       heroCopy.style.opacity = "";
     } else {
-      guardian.style.opacity = String(clamp(progress / .08));
+      const apparitionFade = 1 - clamp((progress - 0.38) / 0.24);
+      guardian.style.opacity = String(clamp(progress / .08) * apparitionFade);
       heroCopy.style.opacity = String(1 - clamp(progress / .22));
     }
     heroCopy.style.transform = window.matchMedia("(max-width: 680px)").matches
@@ -50,9 +54,10 @@
       : `translateY(calc(-47% - ${progress * 20}px))`;
     sceneNote.style.opacity = String(1 - clamp(progress / .20));
     scrollCue.style.opacity = String(1 - clamp(progress / .18));
-    const captionProgress = clamp((progress - .53) / .16);
-    caption.style.opacity = String(captionProgress * (1 - clamp((progress - .89) / .1)));
+    const captionProgress = clamp((progress - .68) / .12);
+    caption.style.opacity = String(captionProgress);
     caption.style.transform = `translateY(${12 - captionProgress * 12}px)`;
+    portalPin.classList.toggle("is-entering-orb", progress > 0.94);
   }
   function requestUpdate() {
     if (!ticking) {
