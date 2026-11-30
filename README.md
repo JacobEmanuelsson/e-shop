@@ -27,3 +27,4 @@ See [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet
 
 The stack and feature scope will be implemented in milestones, starting with the visual prototype and core catalog experience.
 
+
