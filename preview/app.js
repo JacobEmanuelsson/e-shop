@@ -6,7 +6,10 @@
   const scrollCue = document.querySelector(".scroll-cue");
   const caption = document.querySelector(".portal-caption");
   const portalPin = document.querySelector(".portal-pin");
+  const orbFocus = document.querySelector(".orb-focus");
+  const siteHeader = document.querySelector(".site-header");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const journeyStartedAt = performance.now();
   let ticking = false;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
@@ -18,12 +21,19 @@
       heroCopy.style.opacity = "1";
       heroCopy.style.transform = "";
       caption.style.opacity = "0";
+      orbFocus.style.opacity = "0";
+      portalPin.classList.remove("is-entering-orb");
+      siteHeader.style.opacity = "1";
+      siteHeader.style.pointerEvents = "";
       return;
     }
     const rect = stage.getBoundingClientRect();
     const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
     const progress = clamp(-rect.top / distance);
-    const approach = clamp(progress / 0.62);
+    const elapsed = performance.now() - journeyStartedAt;
+    const guardianIntro = clamp(elapsed / 2400);
+    const copyIntro = clamp((elapsed - 1500) / 900);
+    const approach = clamp(progress / 0.68);
     const parentBox = guardian.offsetParent.getBoundingClientRect();
     const box = {
       left: parentBox.left + guardian.offsetLeft,
@@ -37,27 +47,37 @@
     const imageHeight = boxAspect > aspect ? box.height : box.width / aspect;
     const orbX = box.left + (box.width - imageWidth) / 2 + imageWidth * .5;
     const orbY = box.top + (box.height - imageHeight) / 2 + imageHeight * .32;
-    const scale = 1 + approach * 2.25;
+    const scale = 1 + approach * 1.35;
     const moveX = (window.innerWidth * .5 - orbX) * approach;
     const moveY = (window.innerHeight * .5 - orbY) * approach;
     guardian.style.transform = `translate(${moveX}px, ${moveY}px) scale(${scale})`;
-    if (progress <= 0.01) {
-      guardian.style.opacity = "";
-      heroCopy.style.opacity = "";
-    } else {
-      const apparitionFade = 1 - clamp((progress - 0.38) / 0.24);
-      guardian.style.opacity = String(clamp(progress / .08) * apparitionFade);
-      heroCopy.style.opacity = String(1 - clamp(progress / .22));
-    }
+    const apparitionFade = 1 - clamp((progress - 0.42) / 0.22);
+    guardian.style.opacity = String(guardianIntro * apparitionFade);
+    heroCopy.style.opacity = String(copyIntro * (1 - clamp(progress / .22)));
     heroCopy.style.transform = window.matchMedia("(max-width: 680px)").matches
       ? `translateY(-${progress * 20}px)`
       : `translateY(calc(-47% - ${progress * 20}px))`;
     sceneNote.style.opacity = String(1 - clamp(progress / .20));
     scrollCue.style.opacity = String(1 - clamp(progress / .18));
-    const captionProgress = clamp((progress - .68) / .12);
-    caption.style.opacity = String(captionProgress);
-    caption.style.transform = `translateY(${12 - captionProgress * 12}px)`;
-    portalPin.classList.toggle("is-entering-orb", progress > 0.94);
+    const orbReveal = clamp((progress - .34) / .28);
+    const orbScale = 0.78 + orbReveal * 1.28;
+    const portalExpand = clamp((progress - .80) / .19);
+    const headerOpacity = rect.bottom < window.innerHeight - 12 ? 1 : 1 - clamp(portalExpand / .35);
+    siteHeader.style.opacity = String(headerOpacity);
+    siteHeader.style.pointerEvents = headerOpacity < .08 ? "none" : "";
+    const orbXViewport = window.innerWidth * .5;
+    const orbYViewport = window.innerHeight * .5;
+    const orbFocusX = parentBox.left + parentBox.width * .5;
+    const mobile = window.matchMedia("(max-width: 680px)").matches;
+    const orbFocusY = parentBox.top + (mobile ? window.innerHeight * .32 + 52 : box.height * .32);
+    const orbOffsetX = orbXViewport - orbFocusX;
+    const orbOffsetY = orbYViewport - orbFocusY;
+    orbFocus.style.opacity = String(orbReveal);
+    orbFocus.style.transform = `translate(calc(-50% + ${orbOffsetX * approach}px), calc(-50% + ${orbOffsetY * approach}px)) scale(${orbScale + portalExpand * 7.2})`;
+    caption.style.opacity = "0";
+    caption.style.transform = "translateY(12px)";
+    portalPin.classList.toggle("is-entering-orb", portalExpand > .6);
+    if (elapsed < 2400) requestUpdate();
   }
   function requestUpdate() {
     if (!ticking) {
