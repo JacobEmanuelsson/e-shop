@@ -11,11 +11,11 @@ A design-led gaming gear storefront built around an immersive, celestial landing
 
 ## Current status
 
-The Blender blockout now establishes the guardian silhouette, white hair, violet robes, halo, orb, void lighting, and a 120-frame camera approach. It is an editable pose and composition study, not a finished character sculpt. See [`blender/README.md`](blender/README.md) for opening and rendering it.
+The first Blender pass was a primitive blockout and looked too mechanical. The new photorealistic guardian artwork is now used in the landing preview and in a Blender camera-plane study with a 120-frame lens move toward the orb. It is a 2.5D composition, not a finished 3D character sculpt. See [`blender/README.md`](blender/README.md) for the scenes and render steps.
 
 ## Design reference
 
-See [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet-void.png) and [`docs/art-direction.md`](docs/art-direction.md).
+See [`public/concepts/guardian-realistic-void.png`](public/concepts/guardian-realistic-void.png), [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet-void.png), and [`docs/art-direction.md`](docs/art-direction.md).
 
 ## Landing page preview
 

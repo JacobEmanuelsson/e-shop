@@ -22,4 +22,4 @@ A deliberate, scroll-linked approach: establish the guardian, move toward the or
 
 ## Blender modeling notes
 
-Treat the current generated image as a mood and silhouette reference, not exact production geometry. Begin with a clear pose and large forms: head and torso, layered garment masses, hair silhouette, hands and orb, then halo and floating ribbons. Keep the orb's inner swirl and glyphs as separate elements so its look and animation can be tuned independently.
+The current realistic image is the visual target for the landing page and a packed image plane in the Blender camera study. It is not yet a 3D character model. For a true model, preserve the natural face and hands, then build the large forms first: head and torso, layered garment masses, hair silhouette, hands and orb, halo, and floating ribbons. Keep the orb's inner swirl and glyphs separate so their look and animation can be tuned independently.

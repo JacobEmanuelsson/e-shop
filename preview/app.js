@@ -1,7 +1,6 @@
 (() => {
   const stage = document.querySelector(".portal-stage");
   const guardian = document.querySelector(".guardian-frame");
-  const portal = document.querySelector(".portal-frame");
   const heroCopy = document.querySelector(".hero-copy");
   const sceneNote = document.querySelector(".scene-note");
   const scrollCue = document.querySelector(".scroll-cue");
@@ -15,7 +14,6 @@
     if (reducedMotion.matches) {
       guardian.style.transform = "none";
       guardian.style.opacity = "1";
-      portal.style.opacity = "0";
       heroCopy.style.opacity = "1";
       heroCopy.style.transform = "";
       caption.style.opacity = "0";
@@ -24,20 +22,31 @@
     const rect = stage.getBoundingClientRect();
     const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
     const progress = clamp(-rect.top / distance);
-    const startFade = clamp((progress - .60) / .21);
-    const portalFade = clamp((progress - .67) / .25);
-    guardian.style.transform = `scale(${1 + progress * 2.9})`;
-    guardian.style.opacity = String(1 - startFade);
-    portal.style.opacity = String(portalFade);
-    portal.style.transform = `scale(${.92 + portalFade * .08})`;
+    const parentBox = guardian.offsetParent.getBoundingClientRect();
+    const box = {
+      left: parentBox.left + guardian.offsetLeft,
+      top: parentBox.top + guardian.offsetTop,
+      width: guardian.offsetWidth,
+      height: guardian.offsetHeight,
+    };
+    const aspect = guardian.naturalWidth / guardian.naturalHeight;
+    const boxAspect = box.width / box.height;
+    const imageWidth = boxAspect > aspect ? box.height * aspect : box.width;
+    const imageHeight = boxAspect > aspect ? box.height : box.width / aspect;
+    const orbX = box.left + (box.width - imageWidth) / 2 + imageWidth * .565;
+    const orbY = box.top + (box.height - imageHeight) / 2 + imageHeight * .245;
+    const moveX = (window.innerWidth * .5 - orbX) * progress;
+    const moveY = (window.innerHeight * .5 - orbY) * progress;
+    guardian.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + progress * 4})`;
     heroCopy.style.opacity = String(1 - clamp(progress / .22));
     heroCopy.style.transform = window.matchMedia("(max-width: 680px)").matches
       ? `translateY(-${progress * 20}px)`
       : `translateY(calc(-47% - ${progress * 20}px))`;
     sceneNote.style.opacity = String(1 - clamp(progress / .20));
     scrollCue.style.opacity = String(1 - clamp(progress / .18));
-    caption.style.opacity = String(clamp((progress - .38) / .2) * (1 - clamp((progress - .74) / .12)));
-    caption.style.transform = `translateY(${12 - clamp((progress - .38) / .2) * 12}px)`;
+    const captionProgress = clamp((progress - .53) / .16);
+    caption.style.opacity = String(captionProgress * (1 - clamp((progress - .89) / .1)));
+    caption.style.transform = `translateY(${12 - captionProgress * 12}px)`;
   }
   function requestUpdate() {
     if (!ticking) {
