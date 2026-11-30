@@ -1,4 +1,4 @@
-# Void Arcade
+# E-Shop: Void Arcade
 
 A design-led gaming gear storefront built around an immersive, celestial landing page. The opening experience introduces an ethereal guardian holding a violet orb; scrolling carries visitors through the orb and into a practical, fully interactive shop.
 
@@ -26,3 +26,4 @@ See [`public/concepts/guardian-violet-void.png`](public/concepts/guardian-violet
 - A responsive storefront with reduced-motion support and a static visual fallback
 
 The stack and feature scope will be implemented in milestones, starting with the visual prototype and core catalog experience.
+
