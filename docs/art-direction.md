@@ -2,24 +2,24 @@
 
 ## Visual target
 
-The opening is almost entirely black. An original, ethereal guardian fades into view at center, silver-white hair and deep violet robes catching a luminous amethyst aura. She holds a bright orb at chest height; it is the visual anchor and the destination of the opening transition. The spiritual-awakening quality comes from luminous eyes, a poised presence, orbiting energy, and floating hair and fabric, while the character design remains original.
+The guardian is a cosmic ether being, not a human figure. Her face, neck, and hands are formed from translucent violet nebula, starlight, and luminous filaments, with no skin texture or flesh tones. Silver-white hair and flowing violet robes frame a centered orb against a near-black void.
 
 ## Composition and lighting
 
-- Keep the void truly near-black, with sparse points of light and violet energy around the silhouette.
-- Place the guardian and orb centrally. Keep the orb unobstructed and readable at desktop and mobile sizes.
-- Use silver-white hair, saturated violet light, and soft orb illumination across face and hands.
-- Let the initial frame emerge gradually from black, then use scroll to carry the viewer into the orb.
-- Keep a small direct entry action available; avoid placing copy over the face or orb.
+- Keep the void near-black and the guardian centered.
+- Make the orb the brightest focal point, held clearly in front of her at chest height.
+- Use deep violet light, stardust, drifting particles, and translucent energy ribbons to define her silhouette.
+- Let her face and hands read as elegant cosmic forms rather than realistic flesh.
+- Fade the scene in from black; avoid putting copy over the orb or face.
 
 ## Story connection
 
-The guardian is the store's guide. The orb stands for the worlds and play opened by gaming gear. The scroll journey passes through the orb and resolves into the product collection. The fantasy frames discovery; navigation, product details, cart, and checkout remain familiar and usable.
+The guardian is a guide into the store's worlds. Her orb represents the discovery and play opened by gaming gear. The scroll journey enters the orb and resolves into a clear product collection, with familiar navigation and shopping interactions.
 
 ## Motion target
 
-A short fade-in gives the scene its entrance; scrolling then controls the approach to the orb. Provide a direct shop entry, honor reduced-motion settings, and preserve a usable static hero without motion.
+A short fade-in establishes the apparition. Scrolling controls the approach into the orb. Provide a direct entry action, honor reduced-motion settings, and retain a static hero option.
 
 ## Blender modeling notes
 
-`guardian-awakening-study.blend` is a packed camera-facing image plane, with the orb approach animated through the camera lens and target. The character is not a sculpted 3D model yet. For a true model, create the head and body forms, layered garments, hands, hair, orb, halo, and ribbons as separate geometry, then animate the energy elements independently.
+`guardian-awakening-study.blend` packs the artwork onto a camera-facing plane and animates the camera toward the orb. It is a 2.5D camera study, not a sculpted 3D character. Any future 3D version should use translucent nebula-like materials for the face and hands, with starlight and energy filaments in place of skin.
